@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database
+  postgres:
+    image: postgres:16-alpine
+    container_name: deployment-demo-postgres
+    environment:
+      POSTGRES_DB: deployment_demo
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devuser -d deployment_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Application (development mode)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: deployment-demo-app
+    environment:
+      - DATABASE_URI=postgresql://devuser:devpassword@postgres:5432/deployment_demo?sslmode=disable
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

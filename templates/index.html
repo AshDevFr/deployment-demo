@@ -152,6 +152,31 @@
                 <span class="version-value">{{.BuildEnv}}</span>
             </div>
         </div>
+
+        {{if .Database}}
+        <div class="version-info">
+            <div class="version-item">
+                <span class="version-label">Database:</span>
+                <span class="version-value">{{index .Database "database_name"}}</span>
+            </div>
+            <div class="version-item">
+                <span class="version-label">DB User:</span>
+                <span class="version-value">{{index .Database "user"}}</span>
+            </div>
+            <div class="version-item">
+                <span class="version-label">DB Version:</span>
+                <span class="version-value build-hash">{{index .Database "version"}}</span>
+            </div>
+            <div class="version-item">
+                <span class="version-label">DB Timestamp:</span>
+                <span class="version-value">{{index .Database "timestamp"}}</span>
+            </div>
+            <div class="version-item">
+                <span class="version-label">Active Connections:</span>
+                <span class="version-value">{{index .Database "active_connections"}}</span>
+            </div>
+        </div>
+        {{end}}
         
         <div class="footer">
             <span class="status-indicator"></span>

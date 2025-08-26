@@ -36,6 +36,7 @@ type Info struct {
 	Build     string
 	BuildTime string
 	BuildEnv  string
+	Database  map[string]interface{} `json:"database,omitempty"`
 }
 
 func GetInfo() Info {
